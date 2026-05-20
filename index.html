@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My chubby fairy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="mushroom-world" aria-label="A mushroom map for My chubby fairy">
+      <section class="intro-screen" aria-label="Game intro">
+        <div class="intro-card">
+          <p class="intro-kicker">a tiny mushroom quest</p>
+          <h1>My Chubby Fairy</h1>
+          <p class="intro-copy">Plant the little mushrooms one by one and open the notes hidden inside.</p>
+          <button class="play-button" type="button">Play</button>
+        </div>
+      </section>
+
+      <section class="field" aria-label="Clickable mushroom field">
+        <p class="play-instruction" lang="vi">kéo và thả để trồng</p>
+
+        <div class="mushroom-shop" aria-label="Mushroom choices">
+          <span class="shop-item" data-shop="sorry" role="button" tabindex="0" aria-label="Plant sorry mushroom on its glowing spot">
+            <span class="mini-mushroom mini-sorry"></span>
+            <span class="shop-label">sorry</span>
+          </span>
+          <span class="shop-item" data-shop="memory" role="button" tabindex="0" aria-label="Plant replay mushroom on its glowing spot">
+            <span class="mini-mushroom mini-memory"></span>
+            <span class="shop-label">replay</span>
+          </span>
+          <span class="shop-item" data-shop="love" role="button" tabindex="0" aria-label="Plant love mushroom on its glowing spot">
+            <span class="mini-mushroom mini-love"></span>
+            <span class="shop-label">love</span>
+          </span>
+          <span class="shop-item" data-shop="promise" role="button" tabindex="0" aria-label="Plant promise mushroom on its glowing spot">
+            <span class="mini-mushroom mini-promise"></span>
+            <span class="shop-label">promise</span>
+          </span>
+          <span class="shop-item" data-shop="final" role="button" tabindex="0" aria-label="Plant final mushroom on its glowing spot">
+            <span class="mini-mushroom mini-final"></span>
+            <span class="shop-label">final</span>
+          </span>
+        </div>
+
+        <button class="bonus-sparkle" data-secret="bonus" aria-label="Open a tiny hidden secret note">
+          <span class="secret-envelope" aria-hidden="true">
+            <span class="secret-heart">♡</span>
+          </span>
+        </button>
+
+        <span class="placement-target target-a" data-target="sorry" aria-hidden="true"><span lang="vi">trồng</span></span>
+        <span class="placement-target target-b" data-target="memory" aria-hidden="true"><span lang="vi">trồng</span></span>
+        <span class="placement-target target-c" data-target="love" aria-hidden="true"><span lang="vi">trồng</span></span>
+        <span class="placement-target target-d" data-target="promise" aria-hidden="true"><span lang="vi">trồng</span></span>
+        <span class="placement-target target-e" data-target="final" aria-hidden="true"><span lang="vi">trồng</span></span>
+
+        <button class="mushroom house-mushroom mushroom-a apology-mushroom" data-secret="sorry" aria-label="Open the apology mushroom">
+          <span class="cap"></span>
+          <span class="stem"><span class="door"></span></span>
+          <span class="hint">sorry</span>
+        </button>
+
+        <button class="mushroom round-mushroom mushroom-b memory-mushroom" data-secret="memory" aria-label="Open the replay mushroom">
+          <span class="cap"></span>
+          <span class="stem"><span class="door"></span></span>
+          <span class="hint">replay</span>
+        </button>
+
+        <button class="mushroom round-mushroom mushroom-c love-mushroom" data-secret="love" aria-label="Open the love mushroom">
+          <span class="cap"></span>
+          <span class="stem"><span class="door"></span></span>
+          <span class="hint">love</span>
+        </button>
+
+        <button class="mushroom house-mushroom mushroom-d promise-mushroom" data-secret="promise" aria-label="Open the promise mushroom">
+          <span class="cap"></span>
+          <span class="stem"><span class="door"></span></span>
+          <span class="hint">promise</span>
+        </button>
+
+        <button class="mushroom grand-mushroom mushroom-e final-mushroom" data-secret="final" aria-label="Open the final mushroom">
+          <span class="cap"></span>
+          <span class="stem"><span class="door"></span></span>
+          <span class="hint">final</span>
+        </button>
+      </section>
+
+      <section class="secret-panel" aria-live="polite" aria-label="Opened mushroom note" aria-hidden="true">
+        <button class="close-secret" aria-label="Close note">×</button>
+        <div class="secret-visual" aria-hidden="true">
+          <span class="visual-moon"></span>
+          <span class="visual-heart">♡</span>
+          <span class="visual-photo"></span>
+        </div>
+        <div class="secret-copy">
+          <p class="secret-kicker">choose a mushroom</p>
+          <h2>There are tiny notes hiding here.</h2>
+          <p>Tap a mushroom in the field. Each one opens a different placeholder you can replace later.</p>
+        </div>
+      </section>
+
+      <section class="completion-toast" aria-live="polite" aria-hidden="true">
+        <button class="close-completion" aria-label="Close final message">×</button>
+        <p class="secret-kicker">all notes found</p>
+        <h2>You found all the little notes, My&nbsp;chubby&nbsp;fairy.</h2>
+        <p lang="vi">Cảm ơn em vì thời gian qua đã ở bên cạnh anh. Giống như con mèo sẽ chỉ nhắm mắt khi ở cạnh người nó tin tưởng, anh hứa là anh sẽ trở thành người mà em có thể yên tâm dựa vào và cho em cảm giác an toàn, yêu thương..</p>
+        <p lang="vi">Chúc mừng sinh nhật ny Trần Thuỷ Tiên sâu róm đáng yêu san của anh!</p>
+      </section>
+    </main>
+
+    <template id="secret-sorry">
+      <p class="secret-kicker">the apology mushroom</p>
+      <h2>I’m sorry, My&nbsp;chubby&nbsp;fairy.</h2>
+      <p lang="vi">Anh xin lỗi em vì vào ngày 30/04/2026, anh đã nói chia tay em. Đó là một quyết định vội vàng và không suy nghĩ kỹ càng của anh, và anh rất hối hận vì hành động đó. Việc anh chia tay em là hoàn toàn bộc phát, và những lời anh nói có rất nhiều là lời không thật lòng với mục đích để dứt khoát với em. Nhưng anh hiểu là những lời đó đã làm em buồn, và anh rất hối hận vì nói ra những điều bộc phát và sai sự thật ấy.</p>
+      <p lang="vi">Anh cảm thấy rất buồn vì đã làm tổn thương em. Anh biết là em rất yêu thương anh, và không thể có một lý do nào có thể biện minh cho việc anh đã làm em buồn và em khóc.</p>
+    </template>
+
+    <template id="secret-memory">
+      <p class="secret-kicker">the replay mushroom</p>
+      <h2>Replay of what happened</h2>
+      <p lang="vi">Vào ngày 30/04/2026, anh đã nhắn tin cho em đề nghị hai đứa mình dừng lại với lý do là vì anh không nhìn thấy tương lai về Việt Nam settle down. Anh còn nói thêm về việc hai đứa mình không hợp về lối sống, và anh cảm thấy không hạnh phúc trong thời gian ở bên em. Thế nhưng, những lời nói đó là những lời nói trong khi bộc phát không suy nghĩ kỹ càng của anh. Anh đã nhìn thấy sự khó khăn trong việc kiếm việc ở Việt Nam, và anh đã đưa ra một lựa chọn sai lầm là chùn bước và không cố gắng tìm cơ hội.</p>
+      <p lang="vi">Việc anh nói lối sống của hai đứa mình không hợp nhau, và việc anh không hạnh phúc là sai sự thật. Đúng là hai đứa mình có một số khác biệt, nhưng thực sự sống cùng với em là quãng thời gian 1 năm hạnh phúc nhất trong đời anh từ trước đến nay. Chưa có giây phút nào ở bên cạnh em là anh không thấy được hạnh phúc, được yêu thương, được có người đồng hành cùng mình như vậy.</p>
+    </template>
+
+    <template id="secret-promise">
+      <p class="secret-kicker">the promise mushroom</p>
+      <h2>What I will do</h2>
+      <p lang="vi">Ngắn gọn, xúc tích, yêu em: Sau khi anh có PR Úc vào năm 2028, anh sẽ ngay lập tức đi research và tìm kiếm một công việc remote mà anh cảm thấy tốt. Và anh sẽ đợi thêm 1 năm citizenship trong thời gian đó. Và năm 2029 khi anh có citizenship + công việc tốt, anh sẽ về Việt Nam settle down với em.</p>
+      <p lang="vi">Trong thời gian từ bây giờ đến 2028, anh sẽ làm việc chăm chỉ, tăng skill và network để chuẩn bị cho việc về Việt Nam. Anh cũng sẽ luôn yêu thương em, và sẽ về gặp em ít nhất 2 lần 1 năm để mình đi du lịch khắp thế giới.</p>
+    </template>
+
+    <template id="secret-love">
+      <p class="secret-kicker">the love mushroom</p>
+      <h2>Things I want you to know</h2>
+      <p lang="vi">Sau khi chuyện xảy ra, anh đã nhận ra là anh vẫn còn rất yêu em, và anh không thể hình dung ra một tương lai sau này không có em trong mái ấm của anh. Hai đứa mình đã nói chuyện, và anh đã nhận ra anh vẫn hoàn toàn có thể cố gắng tìm make it work bằng cách tìm kiếm cơ hội về Việt Nam, và nếu không được thì em đã chấp nhận sang Úc cùng anh cho đến khi có cơ hội. Anh rất trân trọng việc em đã compromise, dù cho anh đã hứa trước đó là anh chắc chắn sẽ về nhưng anh đã có thay đổi trong suy nghĩ.</p>
+      <p lang="vi">Anh đã nói em với anh hợp làm bạn hơn, câu này chỉ là một nửa sự thật. Sự thực là hai đứa mình là hai người bạn thân thiết nhất, và đồng thời cũng là tri kỉ, là người yêu và là người cùng nhau vượt qua khó khăn để hướng tới tương lai về một nhà. Sau việc này, thực sự là anh cảm thấy yêu em còn hơn trước, vì mình đã openly discuss về một vấn đề then chốt trong mối quan hệ, và anh đã hiểu em hơn, và cũng hiểu bản thân mình hơn nhờ có em.</p>
+    </template>
+
+    <template id="secret-final">
+      <p class="secret-kicker">the final mushroom</p>
+      <h2>For you, gently</h2>
+      <p lang="vi">Mong em sẽ hiểu và dần dần thông cảm cho quyết định bồng bột của anh. Anh sẽ dùng thời gian và hành động để chứng minh là anh yêu em nhiều hơn anh nói.</p>
+      <p>Nove you, My Chubby Fairy</p>
+    </template>
+
+    <template id="secret-bonus">
+      <p class="secret-kicker">tiny hidden note</p>
+      <h2>A secret extra note</h2>
+      <p lang="vi">Ố, em tìm ra cái note bí mật này rồi ư. Bật mí bí mật: anh rất thích khi em nửa tỉnh nửa ngủ xong em sẽ kêu như con mèo lúc anh hôn em bằng cái môi lạnh toát. Cảm thấy thật bình yên.</p>
+    </template>
+    <script src="src/script.js"></script>
+  </body>
+</html>
