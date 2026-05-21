@@ -5,6 +5,10 @@ const panelVisual = document.querySelector(".secret-visual");
 const closeButton = document.querySelector(".close-secret");
 const completionToast = document.querySelector(".completion-toast");
 const closeCompletionButton = document.querySelector(".close-completion");
+const passwordScreen = document.querySelector(".password-screen");
+const passwordForm = document.querySelector(".password-card");
+const passwordInput = document.querySelector(".password-input");
+const passwordError = document.querySelector(".password-error");
 const introScreen = document.querySelector(".intro-screen");
 const playButton = document.querySelector(".play-button");
 const secretTriggers = document.querySelectorAll("[data-secret]");
@@ -17,6 +21,8 @@ const openedSecrets = new Set();
 const closedSecrets = new Set();
 const requiredSecretNames = [...new Set(Array.from(secretTriggers, (trigger) => trigger.dataset.secret))];
 const mushroomSequence = ["sorry", "memory", "love", "promise", "final"];
+const passwordHash = "2b562a83682df7281777905c02648a4e2be24b83715ef1b119fc91a832a86abd";
+const unlockStorageKey = "my-chubby-fairy-unlocked";
 let activeDrag = null;
 let hasShownCompletion = false;
 let currentMushroomIndex = 0;
@@ -41,6 +47,28 @@ function preloadImage(src) {
 Promise.all(mushroomSpritePaths.map(preloadImage)).then(() => {
   document.body.classList.add("mushroom-assets-ready");
 });
+
+function bytesToHex(buffer) {
+  return Array.from(new Uint8Array(buffer), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function hashPassword(password) {
+  const encodedPassword = new TextEncoder().encode(password);
+  const digest = await crypto.subtle.digest("SHA-256", encodedPassword);
+  return bytesToHex(digest);
+}
+
+function unlockSite() {
+  document.body.classList.remove("auth-locked");
+  passwordScreen.classList.add("is-hidden");
+  passwordScreen.setAttribute("aria-hidden", "true");
+}
+
+if (sessionStorage.getItem(unlockStorageKey) === "true") {
+  unlockSite();
+} else {
+  passwordInput.focus();
+}
 
 function floatCharm(x, y, symbol = "♡") {
   const charm = document.createElement("span");
@@ -355,6 +383,23 @@ closeButton.addEventListener("click", closeSecret);
 closeCompletionButton.addEventListener("click", () => {
   completionToast.classList.remove("is-visible");
   completionToast.setAttribute("aria-hidden", "true");
+});
+
+passwordForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  passwordError.textContent = "";
+
+  const enteredHash = await hashPassword(passwordInput.value.trim());
+
+  if (enteredHash !== passwordHash) {
+    passwordError.textContent = "Not yet, try the hint.";
+    passwordInput.select();
+    return;
+  }
+
+  sessionStorage.setItem(unlockStorageKey, "true");
+  unlockSite();
+  playButton.focus();
 });
 
 playButton.addEventListener("click", () => {

@@ -9,7 +9,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="src/styles.css" />
   </head>
-  <body>
+  <body class="auth-locked">
+    <section class="password-screen" aria-label="Password gate">
+      <form class="password-card">
+        <p class="password-kicker">tiny secret gate</p>
+        <h1>Unlock the mushroom field</h1>
+        <label class="password-label" for="site-password">Password</label>
+        <input id="site-password" class="password-input" type="password" inputmode="numeric" autocomplete="current-password" required />
+        <p class="password-hint">Hint: Sinh nhật Chún Bi</p>
+        <p class="password-error" aria-live="polite"></p>
+        <button class="unlock-button" type="submit">Unlock</button>
+      </form>
+    </section>
+
     <main class="mushroom-world" aria-label="A mushroom map for My chubby fairy">
       <section class="intro-screen" aria-label="Game intro">
         <div class="intro-card">
